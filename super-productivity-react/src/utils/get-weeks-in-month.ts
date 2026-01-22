@@ -1,5 +1,7 @@
 // starting on monday
-import { WeeksInMonth } from './get-week-in-month-model';
+import type { WeeksInMonth } from './get-week-in-month-model';
+
+export type { WeeksInMonth };
 
 export const getWeeksInMonth = (
   month: number,

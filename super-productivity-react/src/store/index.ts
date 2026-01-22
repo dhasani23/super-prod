@@ -1,5 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit';
-import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import type { TypedUseSelectorHook } from 'react-redux';
 import taskReducer from './slices/taskSlice';
 import projectReducer from './slices/projectSlice';
 import tagReducer from './slices/tagSlice';
@@ -12,7 +13,7 @@ import plannerReducer from './slices/plannerSlice';
 import appStateReducer from './slices/appStateSlice';
 import timeTrackingReducer from './slices/timeTrackingSlice';
 import menuTreeReducer from './slices/menuTreeSlice';
-import { RootState } from './rootState';
+import type { RootState } from './rootState';
 
 // Configure Redux store with all feature slices
 export const store = configureStore({

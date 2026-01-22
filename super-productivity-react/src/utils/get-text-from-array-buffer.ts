@@ -6,7 +6,7 @@ export const getTextFromArrayBuffer = (
   return new Promise((resolve /*, reject*/) => {
     if (typeof Blob === 'undefined') {
       const buffer = new Buffer(new Uint8Array(arrayBuffer));
-      resolve(buffer.toString(encoding));
+      resolve(buffer.toString(encoding as BufferEncoding));
     } else {
       let blob;
       const gc = window as any;

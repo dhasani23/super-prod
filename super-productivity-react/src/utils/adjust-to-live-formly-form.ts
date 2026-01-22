@@ -1,4 +1,4 @@
-import { FormlyFieldConfig } from '@ngx-formly/core';
+import type { FormlyFieldConfig } from '@ngx-formly/core';
 import { stringToMs } from '../ui/duration/string-to-ms.pipe';
 
 export const adjustToLiveFormlyForm = (

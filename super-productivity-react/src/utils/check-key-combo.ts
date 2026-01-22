@@ -1,5 +1,5 @@
-import {
-  KeyboardLayoutService,
+import { KeyboardLayoutService } from '../core/keyboard-layout/keyboard-layout.service';
+import type {
   KeyboardLayout,
   NavigatorWithKeyboard,
   NavigatorKeyboard,
@@ -46,7 +46,7 @@ export const userKbLayout: KeyboardLayout = new Map();
  */
 export const saveUserKbLayout = async (): Promise<void> => {
   if (_keyboardLayoutService) {
-    await _keyboardLayoutService.saveUserLayout();
+    await KeyboardLayoutService.saveUserLayout({});
   } else {
     // Fallback for when service is not available (e.g., tests without DI)
     if (!('keyboard' in navigator)) return;
@@ -100,7 +100,7 @@ export const prepareKeyCode = (code: KeyboardEvent['code']): string => {
 
   // Try to use user keyboard layout mapping - https://developer.mozilla.org/en-US/docs/Web/API/KeyboardLayoutMap
   // Use service layout if available, fall back to deprecated userKbLayout for backwards compat
-  const layout = _keyboardLayoutService?.layout ?? userKbLayout;
+  const layout = KeyboardLayoutService.layout ?? userKbLayout;
   if (!rules.codeMapping[code] && layout.size) {
     const foundKey = layout.get(code);
     if (foundKey) code = foundKey.toUpperCase();

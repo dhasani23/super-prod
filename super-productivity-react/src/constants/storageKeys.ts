@@ -1,4 +1,4 @@
-import { AppDataCompleteLegacy } from '../../imex/sync/sync.model';
+import type { AppDataCompleteLegacy } from '../models/imex/sync.model';
 
 export type AllowedDBKeys = keyof AppDataCompleteLegacy | 'SUP_COMPLETE_BACKUP';
 

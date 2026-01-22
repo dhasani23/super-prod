@@ -1,4 +1,5 @@
-import { DEFAULT_LOCALE, DateTimeLocale } from '../core/locale.constants';
+import { DEFAULT_LOCALE } from '../core/locale.constants';
+import type { DateTimeLocale } from '../core/locale.constants';
 
 /**
  * Core datetime formatter

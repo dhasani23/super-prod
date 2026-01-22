@@ -1,4 +1,4 @@
-import { DateTimeLocale } from '../core/locale.constants';
+import type { DateTimeLocale } from '../core/locale.constants';
 import { dateTimeFormatter } from './datetime-formatter';
 
 /**

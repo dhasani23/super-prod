@@ -1,4 +1,4 @@
-import { WorklogExportSettings } from './worklog.model';
+import type { WorklogExportSettings } from './worklog.model';
 
 // normally imported from here, but this includes non type files as well..
 // import {HueValue} from 'angular-material-css-vars';

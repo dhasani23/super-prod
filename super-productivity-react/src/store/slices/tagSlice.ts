@@ -1,8 +1,9 @@
-import { createSlice, PayloadAction, createEntityAdapter } from '@reduxjs/toolkit';
+import { createSlice, createEntityAdapter } from '@reduxjs/toolkit';
+import type { PayloadAction } from '@reduxjs/toolkit';
+import type { Tag } from '../../models/tag.model';
 
 // Entity adapter for normalized tag state management
-const tagsAdapter = createEntityAdapter<any>({
-  selectId: (tag) => tag.id,
+const tagsAdapter = createEntityAdapter<Tag>({
   sortComparer: false,
 });
 
@@ -68,7 +69,7 @@ const tagSlice = createSlice({
           id: action.payload.tagId,
           changes: {
             backlogTaskIds: action.payload.newOrderedIds,
-          },
+          } as any,
         });
       }
     },

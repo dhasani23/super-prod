@@ -1,4 +1,5 @@
-import { Observable, SchedulerLike } from 'rxjs';
+import { Observable } from 'rxjs';
+import type { SchedulerLike } from 'rxjs';
 import { shareReplay, takeUntil } from 'rxjs/operators';
 
 // taken from: https://stackblitz.com/edit/rxjs-sharereplayuntil

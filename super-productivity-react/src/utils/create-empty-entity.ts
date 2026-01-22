@@ -1,4 +1,4 @@
-import { EntityState } from '@ngrx/entity';
+import type { EntityState } from '@ngrx/entity';
 
 interface EntityStateString extends EntityState<any> {
   ids: string[];

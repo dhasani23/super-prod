@@ -1,5 +1,6 @@
-import { filter, OperatorFunction } from 'rxjs';
-import { Action } from '@ngrx/store';
+import { filter } from 'rxjs';
+import type { OperatorFunction } from 'rxjs';
+import type { Action } from '@ngrx/store';
 
 /**
  * RxJS operator that filters out remote actions from sync.

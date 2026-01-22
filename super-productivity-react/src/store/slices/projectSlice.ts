@@ -1,8 +1,9 @@
-import { createSlice, PayloadAction, createEntityAdapter } from '@reduxjs/toolkit';
+import { createSlice, createEntityAdapter } from '@reduxjs/toolkit';
+import type { PayloadAction } from '@reduxjs/toolkit';
+import type { Project } from '../../models/project.model';
 
 // Entity adapter for normalized state management
-const projectsAdapter = createEntityAdapter<any>({
-  selectId: (project) => project.id,
+const projectsAdapter = createEntityAdapter<Project>({
   sortComparer: false,
 });
 

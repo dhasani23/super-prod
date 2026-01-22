@@ -1,5 +1,5 @@
 import { createSelector } from '@reduxjs/toolkit';
-import { RootState } from '../rootState';
+import type { RootState } from '../rootState';
 import { taskSelectors } from '../slices/taskSlice';
 
 // Base selector for task state

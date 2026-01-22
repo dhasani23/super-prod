@@ -1,4 +1,4 @@
-import { RoundTimeOption } from '../features/project/project.model';
+import type { RoundTimeOption } from '../features/project/project.model';
 
 export const roundTime = (
   val: number | Date,

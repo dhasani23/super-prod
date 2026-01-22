@@ -1,4 +1,4 @@
-import { RootState } from '../rootState';
+import type { RootState } from '../rootState';
 
 // Selector for work context
 export const selectWorkContext = (state: RootState) => state.workContext;

@@ -1,4 +1,4 @@
-import { RoundTimeOption } from '../features/project/project.model';
+import type { RoundTimeOption } from '../features/project/project.model';
 
 // Simple Duration interface to replace moment.Duration
 export interface SimpleDuration {

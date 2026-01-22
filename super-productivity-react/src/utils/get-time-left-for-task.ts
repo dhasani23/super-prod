@@ -1,4 +1,4 @@
-import { Task } from '../features/tasks/task.model';
+import type { Task } from '../features/tasks/task.model';
 
 export const getTimeLeftForTask = (task: Task): number => {
   if (task.subTaskIds.length > 0) {

@@ -1,4 +1,4 @@
-import {
+import type {
   DropPasteInput,
   DropPasteInputType,
 } from '../types/drop-paste.types';

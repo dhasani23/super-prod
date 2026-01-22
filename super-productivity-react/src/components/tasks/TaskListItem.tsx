@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   ListItem,
+  ListItemButton,
   ListItemText,
   Checkbox,
   IconButton,
@@ -32,22 +33,24 @@ export const TaskListItem: React.FC<TaskListItemProps> = ({ task, onClick }) => 
   };
 
   return (
-    <ListItem button onClick={onClick}>
-      <Checkbox
-        edge="start"
-        checked={task.isDone || false}
-        onClick={handleToggle}
-      />
-      <ListItemText
-        primary={task.title}
-        secondary={task.timeEstimate ? `${task.timeEstimate}m` : null}
-        sx={{ textDecoration: task.isDone ? 'line-through' : 'none' }}
-      />
-      <ListItemSecondaryAction>
-        <IconButton edge="end" onClick={handleStart} size="small">
-          <PlayArrowIcon />
-        </IconButton>
-      </ListItemSecondaryAction>
+    <ListItem disablePadding>
+      <ListItemButton onClick={onClick}>
+        <Checkbox
+          edge="start"
+          checked={task.isDone || false}
+          onClick={handleToggle}
+        />
+        <ListItemText
+          primary={task.title}
+          secondary={task.timeEstimate ? `${task.timeEstimate}m` : null}
+          sx={{ textDecoration: task.isDone ? 'line-through' : 'none' }}
+        />
+        <ListItemSecondaryAction>
+          <IconButton edge="end" onClick={handleStart} size="small">
+            <PlayArrowIcon />
+          </IconButton>
+        </ListItemSecondaryAction>
+      </ListItemButton>
     </ListItem>
   );
 };

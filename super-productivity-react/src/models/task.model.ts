@@ -1,8 +1,8 @@
-import { IssueProviderKey } from './issue/issue.model';
-import { EntityState } from './entity-state.model';
-import { TaskAttachment } from './task-attachment.model';
+import type { IssueProviderKey } from './issue/issue.model';
+import type { EntityState } from './entity-state.model';
+import type { TaskAttachment } from './task-attachment.model';
 // Import the unified Task type from plugin-api
-import { Task as PluginTask } from '@super-productivity/plugin-api';
+import type { Task as PluginTask } from '@super-productivity/plugin-api';
 
 export enum HideSubTasksMode {
   // Show is undefined

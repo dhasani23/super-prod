@@ -1,5 +1,5 @@
 import { createSelector } from '@reduxjs/toolkit';
-import { RootState } from '../rootState';
+import type { RootState } from '../rootState';
 import { projectSelectors } from '../slices/projectSlice';
 
 // Base selector for project state

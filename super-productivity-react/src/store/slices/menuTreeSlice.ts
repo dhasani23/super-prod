@@ -1,5 +1,6 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { MenuTreeState } from '../rootState';
+import { createSlice } from '@reduxjs/toolkit';
+import type { PayloadAction } from '@reduxjs/toolkit';
+import type { MenuTreeState } from '../rootState';
 
 const initialState: MenuTreeState = {};
 

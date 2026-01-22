@@ -1,6 +1,6 @@
-import { Task } from './task.model';
-import { RoundTimeOption } from './project.model';
-import { WeeksInMonth } from '../utils/get-weeks-in-month';
+import type { Task } from './task.model';
+import type { RoundTimeOption } from './project.model';
+import type { WeeksInMonth } from '../utils/get-weeks-in-month';
 
 export interface WorklogDataForDay {
   timeSpent: number;

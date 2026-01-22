@@ -1,7 +1,14 @@
-import { LocaleDatePipe } from 'src/app/ui/pipes/locale-date.pipe';
 import { Log } from '../core/log';
-import { DateTimeLocale } from '../core/locale.constants';
+import type { DateTimeLocale } from '../core/locale.constants';
 import { dateTimeFormatter } from './datetime-formatter';
+
+// Stub LocaleDatePipe for format-month-day utility
+class LocaleDatePipe {
+  transform(date: Date, format: string, locale: string): string {
+    return date.toLocaleDateString(locale);
+  }
+}
+
 
 /**
  * Formats a date to show only month and day in locale-aware format.

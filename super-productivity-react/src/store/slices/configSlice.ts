@@ -1,5 +1,6 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { ConfigState } from '../rootState';
+import { createSlice } from '@reduxjs/toolkit';
+import type { PayloadAction } from '@reduxjs/toolkit';
+import type { ConfigState } from '../rootState';
 
 // Initial state - will be populated with default config during model migration
 const initialState: ConfigState = {

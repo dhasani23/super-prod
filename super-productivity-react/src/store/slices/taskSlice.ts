@@ -1,8 +1,9 @@
-import { createSlice, PayloadAction, createEntityAdapter } from '@reduxjs/toolkit';
+import { createSlice, createEntityAdapter } from '@reduxjs/toolkit';
+import type { PayloadAction } from '@reduxjs/toolkit';
+import type { Task } from '../../models/task.model';
 
 // Entity adapter for normalized task state management
-const tasksAdapter = createEntityAdapter<any>({
-  selectId: (task) => task.id,
+const tasksAdapter = createEntityAdapter<Task>({
   sortComparer: false,
 });
 

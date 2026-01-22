@@ -1,8 +1,9 @@
-import { createSlice, PayloadAction, createEntityAdapter } from '@reduxjs/toolkit';
+import { createSlice, createEntityAdapter } from '@reduxjs/toolkit';
+import type { PayloadAction } from '@reduxjs/toolkit';
+import type { Note } from '../../models/note.model';
 
 // Entity adapter for normalized note state management
-const notesAdapter = createEntityAdapter<any>({
-  selectId: (note) => note.id,
+const notesAdapter = createEntityAdapter<Note>({
   sortComparer: false,
 });
 

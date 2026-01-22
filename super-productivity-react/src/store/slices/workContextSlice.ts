@@ -1,5 +1,6 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { WorkContextState } from '../rootState';
+import { createSlice } from '@reduxjs/toolkit';
+import type { PayloadAction } from '@reduxjs/toolkit';
+import type { WorkContextState } from '../rootState';
 
 // Initial state matching Angular's work context state structure
 const initialState: WorkContextState = {

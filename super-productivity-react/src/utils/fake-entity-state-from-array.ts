@@ -1,4 +1,4 @@
-import { Dictionary, EntityState } from '@ngrx/entity';
+import type { Dictionary, EntityState } from '@ngrx/entity';
 import { arrayToDictionary } from './array-to-dictionary';
 
 export const fakeEntityStateFromArray = <T extends { id: string | number }>(

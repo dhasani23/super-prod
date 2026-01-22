@@ -1,9 +1,9 @@
-import { FormlyFieldConfig } from '../types/formly.types';
+import type { FormlyFieldConfig } from '../types/formly.types';
 
-import { LanguageCode, DateTimeLocale } from '../core/locale.constants';
+import type { LanguageCode, DateTimeLocale } from '../core/locale.constants';
 import { LegacySyncProvider } from './imex/legacy-sync-provider.model';
-import { ProjectCfgFormKey } from './project.model';
-import { KeyboardConfig } from './keyboard-config.model';
+import type { ProjectCfgFormKey } from './project.model';
+import type { KeyboardConfig } from './keyboard-config.model';
 import { TaskReminderOptionId } from './task.model';
 
 export type AppFeaturesConfig = Readonly<{

@@ -1,5 +1,6 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { TimeTrackingState } from '../rootState';
+import { createSlice } from '@reduxjs/toolkit';
+import type { PayloadAction } from '@reduxjs/toolkit';
+import type { TimeTrackingState } from '../rootState';
 
 const initialState: TimeTrackingState = {
   currentTime: Date.now(),

@@ -1,4 +1,5 @@
-import { openDB, DBSchema, IDBPDatabase } from 'idb';
+import { openDB } from 'idb';
+import type { DBSchema, IDBPDatabase } from 'idb';
 
 // Database schema matching Angular's IndexedDB structure
 interface SuperProductivityDB extends DBSchema {
@@ -49,7 +50,7 @@ export async function initDatabase(): Promise<IDBPDatabase<SuperProductivityDB>>
   dbInstance = await openDB<SuperProductivityDB>(DB_NAME, DB_VERSION, {
     upgrade(db) {
       // Create object stores if they don't exist
-      const stores: Array<keyof SuperProductivityDB> = [
+      const stores = [
         'tasks',
         'projects',
         'tags',
@@ -57,11 +58,11 @@ export async function initDatabase(): Promise<IDBPDatabase<SuperProductivityDB>>
         'config',
         'workContext',
         'appState',
-      ];
+      ] as const;
       
       for (const storeName of stores) {
-        if (!db.objectStoreNames.contains(storeName as string)) {
-          db.createObjectStore(storeName as string);
+        if (!db.objectStoreNames.contains(storeName)) {
+          db.createObjectStore(storeName);
         }
       }
     },
@@ -89,7 +90,7 @@ export async function saveToDb<K extends keyof SuperProductivityDB>(
   data: any
 ): Promise<void> {
   const db = await getDatabase();
-  await db.put(storeName, data, key);
+  await db.put(storeName as any, data, key);
 }
 
 /**
@@ -100,7 +101,7 @@ export async function loadFromDb<K extends keyof SuperProductivityDB>(
   key: string
 ): Promise<any | undefined> {
   const db = await getDatabase();
-  return db.get(storeName, key);
+  return db.get(storeName as any, key);
 }
 
 /**
@@ -110,7 +111,7 @@ export async function loadAllFromDb<K extends keyof SuperProductivityDB>(
   storeName: K
 ): Promise<any[]> {
   const db = await getDatabase();
-  return db.getAll(storeName);
+  return db.getAll(storeName as any);
 }
 
 /**
@@ -121,7 +122,7 @@ export async function deleteFromDb<K extends keyof SuperProductivityDB>(
   key: string
 ): Promise<void> {
   const db = await getDatabase();
-  await db.delete(storeName, key);
+  await db.delete(storeName as any, key);
 }
 
 /**
@@ -131,7 +132,7 @@ export async function clearStore<K extends keyof SuperProductivityDB>(
   storeName: K
 ): Promise<void> {
   const db = await getDatabase();
-  await db.clear(storeName);
+  await db.clear(storeName as any);
 }
 
 export default {

@@ -1,11 +1,11 @@
-import { EntityState } from './entity-state.model';
-import {
+import type { EntityState } from './entity-state.model';
+import type {
   WorkContextAdvancedCfgKey,
   WorkContextCommon,
 } from './workContext.model';
 
 // Import the unified Tag type from plugin-api
-import { Tag as PluginTag } from '@super-productivity/plugin-api';
+import type { Tag as PluginTag } from '@super-productivity/plugin-api';
 
 // Omit conflicting properties from PluginTag when extending
 export interface TagCopy

@@ -1,11 +1,11 @@
-import { IssueIntegrationCfgs, IssueProviderKey } from './issue/issue.model';
-import {
+import type { IssueIntegrationCfgs, IssueProviderKey } from './issue/issue.model';
+import type {
   WorkContextAdvancedCfgKey,
   WorkContextCommon,
 } from './workContext.model';
-import { EntityState } from './entity-state.model';
+import type { EntityState } from './entity-state.model';
 // Import the unified Project type from plugin-api
-import { Project as PluginProject } from '@super-productivity/plugin-api';
+import type { Project as PluginProject } from '@super-productivity/plugin-api';
 
 export type RoundTimeOption = '5M' | 'QUARTER' | 'HALF' | 'HOUR' | null | undefined;
 

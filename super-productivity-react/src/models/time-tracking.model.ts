@@ -1,7 +1,7 @@
 // Base mapped types with clearer names
 
 // Re-export ArchiveModel for backward compatibility
-export { ArchiveModel } from '../archive/archive.model';
+export type { ArchiveModel } from '../models/archive/archive.model';
 
 export type TTModelId = string;
 export type TTDate = string;

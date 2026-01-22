@@ -1,5 +1,5 @@
 import { createSelector } from '@reduxjs/toolkit';
-import { RootState } from '../rootState';
+import type { RootState } from '../rootState';
 import { tagSelectors } from '../slices/tagSlice';
 
 // Base selector for tag state

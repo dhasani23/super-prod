@@ -1,5 +1,6 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { LayoutState } from '../rootState';
+import { createSlice } from '@reduxjs/toolkit';
+import type { PayloadAction } from '@reduxjs/toolkit';
+import type { LayoutState } from '../rootState';
 
 // Initial state matching Angular's layout state structure
 const initialState: LayoutState = {

@@ -9,7 +9,7 @@
 // export const IS_TOUCH = isTouch();
 import { primaryInput } from 'detect-it';
 import { IS_TOUCH_ONLY } from './is-touch-only';
-import { environment } from '../../environments/environment';
+import { environment } from '../environments/environment';
 import { Log } from '../core/log';
 
 // @see https://css-tricks.com/interaction-media-features-and-their-potential-for-incorrect-assumptions/

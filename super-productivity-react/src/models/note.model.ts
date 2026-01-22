@@ -1,4 +1,4 @@
-import { EntityState } from './entity-state.model';
+import type { EntityState } from './entity-state.model';
 
 export interface Note {
   id: string;

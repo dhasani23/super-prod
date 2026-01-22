@@ -1,4 +1,5 @@
-import { Directory, Encoding, Filesystem, WriteFileResult } from '@capacitor/filesystem';
+import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
+import type { WriteFileResult } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 import { IS_NATIVE_PLATFORM } from './is-native-platform';
 import { Log } from '../core/log';

@@ -27,6 +27,10 @@ export const Log = {
       console.info(...args);
     }
   },
+  exportLogHistory: (): string => {
+    // Stub implementation - returns empty JSON array
+    return '[]';
+  },
 };
 
 export const devError = (message: string, ...args: any[]) => {
