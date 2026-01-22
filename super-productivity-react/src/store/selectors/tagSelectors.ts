@@ -1,19 +1,39 @@
 import { createSelector } from '@reduxjs/toolkit';
 import { RootState } from '../rootState';
+import { tagSelectors } from '../slices/tagSlice';
 
 // Base selector for tag state
 export const selectTagState = (state: RootState) => state.tags;
 
-// Selector for all tags
-export const selectAllTags = createSelector(
+// Entity adapter selectors
+export const {
+  selectIds: selectTagIds,
+  selectEntities: selectTagEntities,
+  selectAll: selectAllTags,
+  selectTotal: selectTotalTags,
+} = tagSelectors;
+
+// Selector for all tags from root state
+export const selectAllTagsFromRoot = createSelector(
   [selectTagState],
-  (tagState) => {
-    return tagState.ids.map((id) => tagState.entities[id]);
-  }
+  (state) => tagSelectors.selectAll(state)
 );
 
 // Selector for tag by ID
 export const selectTagById = (id: string) =>
-  createSelector([selectTagState], (tagState) => tagState.entities[id]);
+  createSelector([selectTagState], (state) => state.entities[id]);
 
-// More selectors will be added during tag feature migration
+// Selector for current tag (from work context)
+export const selectCurrentTag = createSelector(
+  [
+    selectTagState,
+    (state: RootState) => state.workContext.activeId,
+    (state: RootState) => state.workContext.activeType,
+  ],
+  (tagState, activeId, activeType) => {
+    if (activeType === 'TAG' && activeId) {
+      return tagState.entities[activeId];
+    }
+    return null;
+  }
+);

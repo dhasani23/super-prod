@@ -7,12 +7,12 @@ const initialState: WorkContextState = {
   activeType: null,
 };
 
-// WorkContext slice using Redux Toolkit
+// WorkContext slice with work context management operations
 const workContextSlice = createSlice({
   name: 'workContext',
   initialState,
   reducers: {
-    // WorkContext operations - implementations will be added during migration
+    // Set active work context (project or tag)
     setActiveWorkContext: (
       state,
       action: PayloadAction<{ id: string; type: 'PROJECT' | 'TAG' }>
@@ -20,16 +20,39 @@ const workContextSlice = createSlice({
       state.activeId = action.payload.id;
       state.activeType = action.payload.type;
     },
+
+    // Set active project
+    setActiveProject: (state, action: PayloadAction<string>) => {
+      state.activeId = action.payload;
+      state.activeType = 'PROJECT';
+    },
+
+    // Set active tag
+    setActiveTag: (state, action: PayloadAction<string>) => {
+      state.activeId = action.payload;
+      state.activeType = 'TAG';
+    },
+
+    // Clear active work context
     clearActiveWorkContext: (state) => {
       state.activeId = null;
       state.activeType = null;
+    },
+
+    // Load work context from storage
+    loadWorkContext: (state, action: PayloadAction<WorkContextState>) => {
+      state.activeId = action.payload.activeId;
+      state.activeType = action.payload.activeType;
     },
   },
 });
 
 export const {
   setActiveWorkContext,
+  setActiveProject,
+  setActiveTag,
   clearActiveWorkContext,
+  loadWorkContext,
 } = workContextSlice.actions;
 
 export default workContextSlice.reducer;
