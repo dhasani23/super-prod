@@ -1,4 +1,7 @@
 import { useParams } from 'react-router-dom';
+import MainLayout from '../components/layout/MainLayout';
+import TaskList from '../components/tasks/TaskList';
+import { useTasksByProject, useProject } from '../hooks';
 
 /**
  * Project Task Page Component
@@ -6,12 +9,13 @@ import { useParams } from 'react-router-dom';
  */
 function ProjectTaskPage() {
   const { id } = useParams<{ id: string }>();
+  const { project } = useProject(id || '');
+  const tasks = useTasksByProject(id || '');
 
   return (
-    <div className="project-task-page">
-      <h1>Project Tasks: {id}</h1>
-      <p>Project task list - to be implemented</p>
-    </div>
+    <MainLayout>
+      <TaskList tasks={tasks} title={project?.title || 'Tasks'} />
+    </MainLayout>
   );
 }
 

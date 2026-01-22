@@ -1,4 +1,7 @@
 import { useParams } from 'react-router-dom';
+import MainLayout from '../components/layout/MainLayout';
+import TaskList from '../components/tasks/TaskList';
+import { useTasksByTag, useTag } from '../hooks';
 
 /**
  * Tag Task Page Component
@@ -6,12 +9,13 @@ import { useParams } from 'react-router-dom';
  */
 function TagTaskPage() {
   const { id } = useParams<{ id: string }>();
+  const { tag } = useTag(id || '');
+  const tasks = useTasksByTag(id || '');
 
   return (
-    <div className="tag-task-page">
-      <h1>Tag Tasks: {id}</h1>
-      <p>Tag task list - to be implemented</p>
-    </div>
+    <MainLayout>
+      <TaskList tasks={tasks} title={tag?.title || 'Tasks'} />
+    </MainLayout>
   );
 }
 
