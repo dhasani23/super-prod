@@ -12,6 +12,11 @@ export const Log = {
       console.error(...args);
     }
   },
+  err: (...args: any[]) => {
+    if (process.env.NODE_ENV !== 'production') {
+      console.error(...args);
+    }
+  },
   warn: (...args: any[]) => {
     if (process.env.NODE_ENV !== 'production') {
       console.warn(...args);
