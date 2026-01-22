@@ -4,6 +4,7 @@ import { ThemeProvider } from './contexts/ThemeContext';
 import { LanguageProvider } from './contexts/LanguageContext';
 import { ConfigProvider } from './contexts/ConfigContext';
 import { PlatformProvider } from './contexts/PlatformContext';
+import AppRouter from './router';
 
 function App() {
   return (
@@ -12,12 +13,7 @@ function App() {
         <ConfigProvider>
           <LanguageProvider>
             <ThemeProvider>
-              <div className="App">
-                <h1>Super Productivity - React Migration</h1>
-                <p>Application initialized successfully</p>
-                <p>Redux Store configured with DevTools enabled</p>
-                <p>Context providers: Platform, Config, Language, Theme</p>
-              </div>
+              <AppRouter />
             </ThemeProvider>
           </LanguageProvider>
         </ConfigProvider>
