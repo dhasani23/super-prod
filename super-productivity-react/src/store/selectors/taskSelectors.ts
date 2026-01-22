@@ -1,15 +1,22 @@
 import { createSelector } from '@reduxjs/toolkit';
 import { RootState } from '../rootState';
+import { taskSelectors } from '../slices/taskSlice';
 
 // Base selector for task state
 export const selectTaskState = (state: RootState) => state.tasks;
 
-// Selector for all tasks
-export const selectAllTasks = createSelector(
+// Entity adapter selectors
+export const {
+  selectIds: selectTaskIds,
+  selectEntities: selectTaskEntities,
+  selectAll: selectAllTasks,
+  selectTotal: selectTotalTasks,
+} = taskSelectors;
+
+// Selector for all tasks from root state
+export const selectAllTasksFromRoot = createSelector(
   [selectTaskState],
-  (taskState) => {
-    return taskState.ids.map((id) => taskState.entities[id]);
-  }
+  (state) => taskSelectors.selectAll(state)
 );
 
 // Selector for current task
@@ -20,8 +27,32 @@ export const selectCurrentTask = createSelector(
   }
 );
 
+// Selector for tasks by project ID
+export const selectTasksByProjectId = (projectId: string) =>
+  createSelector(
+    [selectAllTasksFromRoot],
+    (tasks) => tasks.filter((task) => task.projectId === projectId)
+  );
+
+// Selector for tasks by tag ID
+export const selectTasksByTagId = (tagId: string) =>
+  createSelector(
+    [selectAllTasksFromRoot],
+    (tasks) => tasks.filter((task) => task.tagIds?.includes(tagId))
+  );
+
+// Selector for done tasks
+export const selectDoneTasks = createSelector(
+  [selectAllTasksFromRoot],
+  (tasks) => tasks.filter((task) => task.isDone)
+);
+
+// Selector for undone tasks
+export const selectUndoneTasks = createSelector(
+  [selectAllTasksFromRoot],
+  (tasks) => tasks.filter((task) => !task.isDone)
+);
+
 // Selector for task by ID
 export const selectTaskById = (id: string) =>
   createSelector([selectTaskState], (taskState) => taskState.entities[id]);
-
-// More selectors will be added during task feature migration
